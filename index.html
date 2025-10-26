@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lucky Number Pola Gacor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ======================================= */
+        /* BAGIAN 1: VARIABEL DAN DASAR */
+        /* ======================================= */
+        :root {
+            --bg: #000000;
+            --card: #0a0a0c;
+            --gold: #ffd700;
+            --gold-dark: #ccaa00;
+            --gold-light: #ffec8b;
+            --gold-muted: #b8860b;
+            --muted: #888888;
+            --success: #00ff99;
+            --danger: #ff4444;
+            --secondary-bg: #1c1c1f;
+            --accent-gold: #ffd700;
+            --accent-gold-dark: #ccaa00;
+        }
+        * {box-sizing: border-box;}
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(180deg, #060608, #000000);
+            color: #f0f0f0;
+            line-height: 1.4;
+            min-height: 100vh;
+        }
+        .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* ======================================= */
+        /* BAGIAN BARU: LUCKY NUMBER SPIN (Kartu Utama) */
+        /* ======================================= */
+        .lucky-number-card {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        /* Header Lucky Number */
+        .lucky-header h1 {
+            margin: 0;
+            font-size: clamp(22px, 5vw, 28px);
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.4);
+            text-align: center;
+        }
+        .lucky-header p {
+            margin: 5px 0 20px 0;
+            font-size: 14px;
+            color: var(--gold-light);
+            text-align: center;
+        }
+
+        /* Input Angka */
+        .input-section {
+            background-color: var(--secondary-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .input-section label {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold-light);
+            text-align: center;
+        }
+        .input-field-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .input-field-group input[type="number"] {
+            width: 60px;
+            height: 60px;
+            padding: 10px;
+            font-size: 24px;
+            text-align: center;
+            background-color: var(--card);
+            border: 2px solid var(--gold-muted);
+            color: var(--gold);
+            border-radius: 8px;
+            outline: none;
+            font-weight: bold;
+            -moz-appearance: textfield; 
+            transition: border-color 0.2s;
+        }
+        .input-field-group input[type="number"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+        /* Sembunyikan panah input */
+        .input-field-group input[type="number"]::-webkit-outer-spin-button,
+        .input-field-group input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Tombol Aksi */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .action-buttons button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            flex-grow: 1;
+            min-width: 120px;
+        }
+        #spin-hoki-btn {
+            background-color: var(--gold);
+            color: var(--card);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        #spin-hoki-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background-color: var(--gold-dark);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+        #spin-hoki-btn:disabled {
+            background-color: var(--muted);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        #reset-btn {
+            background-color: #333333;
+            color: var(--gold-light);
+        }
+        #reset-btn:hover {
+            background-color: #555555;
+        }
+        .animasi-checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: var(--gold-light);
+            margin-left: auto;
+        }
+
+        /* Hasil Spin Display */
+        .result-display {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .result-box {
+            width: 70px;
+            height: 70px;
+            background-color: var(--card);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            transition: all 0.5s ease-out;
+        }
+        .result-box.spinning {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            animation: spin-glow 0.3s infinite alternate;
+        }
+        .result-box.placeholder {
+            background-color: transparent;
+            border: none;
+            border-bottom: 4px solid var(--gold-dark);
+            box-shadow: none;
+            color: transparent;
+            font-size: 0;
+            height: 30px; 
+        }
+        @keyframes spin-glow {
+            from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            to { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+        }
+
+        /* ======================================= */
+        /* BAGIAN 2: MODAL / POP-UP */
+        /* ======================================= */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 15px;
+            overflow-y: auto;
+        }
+        .modal.open {
+            display: flex; 
+        }
+        .modal-content {
+            width: 100%;
+            max-width: 700px;
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            margin: auto;
+        }
+        .modal.open .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Header Pop-up */
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .modal-header h1 {
+            margin: 0;
+            font-size: clamp(22px, 5vw, 28px);
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.4);
+        }
+        .modal-header p {
+            margin-top: 5px;
+            font-size: 14px;
+            color: var(--gold-light);
+        }
+        .close-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--secondary-bg);
+            color: var(--gold-light);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: lighter;
+            line-height: 1;
+            transition: color 0.2s, background 0.2s;
+        }
+        .close-btn:hover {
+            color: var(--gold);
+            background: #333;
+        }
+
+        /* ======================================= */
+        /* BAGIAN 3: GAME PILIHAN (Hanya 3 Game) */
+        /* ======================================= */
+        .game-pilihan {
+            background-color: var(--secondary-bg);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .game-pilihan h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: var(--gold);
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        /* Grid game diubah menjadi 3 kolom untuk 3 game */
+        .game-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 10px;
+        }
+        .game-item {
+            background-color: var(--card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 70px;
+        }
+        .game-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+        }
+        .game-item.active {
+            border: 2px solid var(--gold);
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        
+        /* Layout baru tanpa gambar/thumbnail */
+        .game-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .game-info p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+        .game-info span {
+            display: block;
+            font-size: 10px;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* ======================================= */
+        /* BAGIAN 4: POLA GACOR DETAIL */
+        /* ======================================= */
+        .pola-gacor-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Header Pola */
+        .pola-gacor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--secondary-bg);
+            padding: 12px 15px;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 3px solid var(--gold);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .pola-gacor-header h2 {
+            margin: 0;
+            font-size: clamp(18px, 4vw, 22px);
+            color: #fff;
+            font-weight: 700;
+        }
+        #game-name-display {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: clamp(16px, 4vw, 22px);
+            border: 2px solid var(--gold);
+            padding: 5px 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 215, 0, 0.1);
+            text-align: center;
+            word-break: break-word;
+        }
+        .pola-gacor-header .win-rate {
+            font-size: 14px;
+            background: var(--gold);
+            color: var(--card);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .game-name-winrate {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            flex: 1;
+        }
+        .game-name-winrate .game-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Detail Pola */
+        .pola-detail-container {
+            background: var(--secondary-bg);
+            border-radius: 0 0 10px 10px;
+            padding: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-top: none;
+        }
+        .pola-detail {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .pola-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 215, 0, 0.2);
+        }
+        .pola-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .pola-item-label {
+            font-weight: 600;
+            color: #fff;
+            font-size: 14px;
+        }
+        .pola-item-value {
+            font-weight: bold;
+            font-size: 15px;
+            color: var(--gold);
+            text-align: right;
+        }
+
+        /* Tombol & Footer */
+        .btn-play {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: var(--gold);
+            color: var(--card);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            transition: background-color 0.2s;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-play:hover {
+            background-color: var(--gold-dark);
+        }
+        .footer-info {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: var(--gold-light);
+        }
+        .footer-info span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ======================================= */
+        /* BAGIAN BARU: DEPOSIT INFO */
+        /* ======================================= */
+        .deposit-info {
+            background-color: var(--secondary-bg);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        .deposit-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: var(--gold);
+        }
+        .deposit-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 10px 0;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.4);
+        }
+        .deposit-note {
+            font-size: 12px;
+            color: var(--gold-light);
+            margin-top: 10px;
+        }
+
+        /* ======================================= */
+        /* BAGIAN BARU: DOWNLOAD POLA BUTTON */
+        /* ======================================= */
+        .download-pola-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        .btn-download-pola {
+            background-color: var(--secondary-bg);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s, color 0.2s;
+            flex: 1;
+            justify-content: center;
+        }
+        .btn-download-pola:hover {
+            background-color: var(--gold);
+            color: var(--card);
+        }
+        .btn-deposit-sekarang {
+            background-color: var(--gold);
+            color: var(--card);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s, color 0.2s;
+            flex: 1;
+            justify-content: center;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-deposit-sekarang:hover {
+            background-color: var(--gold-dark);
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .wrap {
+                padding: 15px;
+            }
+            .lucky-number-card {
+                padding: 15px;
+            }
+            .modal-content {
+                padding: 15px;
+            }
+            .modal-header h1 {
+                font-size: 22px;
+            }
+            /* Mengubah grid game di mobile menjadi 1 kolom */
+            .game-list {
+                grid-template-columns: 1fr;
+            }
+            .game-item {
+                min-height: 60px;
+                padding: 10px 5px;
+            }
+            .game-info p {
+                font-size: 14px;
+            }
+            .pola-gacor-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .game-name-winrate {
+                align-items: center;
+                width: 100%;
+            }
+            .result-box {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            .result-display {
+                gap: 5px;
+            }
+            .input-field-group input[type="number"] {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                padding: 8px 5px;
+            }
+            .deposit-amount {
+                font-size: 20px;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .action-buttons button {
+                width: 100%;
+            }
+            .animasi-checkbox-group {
+                margin-left: 0;
+                margin-top: 10px;
+                justify-content: center;
+                width: 100%;
+            }
+            .pola-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .pola-item-value {
+                text-align: left;
+            }
+            .download-pola-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .input-field-group input[type="number"] {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            .result-box {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            .modal {
+                padding: 10px;
+            }
+            .modal-content {
+                padding: 12px;
+            }
+            .game-pilihan {
+                padding: 10px;
+            }
+            .pola-detail-container {
+                padding: 10px;
+            }
+            .pola-detail {
+                padding: 10px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .lucky-number-card {
+                max-width: 650px;
+            }
+            .modal-content {
+                max-width: 750px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+        <div class="lucky-number-card">
+            <div class="lucky-header">
+                <h1>LUCKY NUMBER</h1>
+                <p>Mainkan pola keberuntunganmu hari ini. Masukkan 4 angka lalu tekan **SPIN HOKI** untuk melihat pola GACOR.</p>
+            </div>
+
+            <div class="input-section">
+                <label for="lucky-numbers">INPUT 4 ANGKA KEBERUNTUNGAN</label>
+                <div class="input-field-group" id="input-group">
+                    <input type="number" id="num1" min="0" max="9" maxlength="1" oninput="moveToNext(this, 'num2')" />
+                    <input type="number" id="num2" min="0" max="9" maxlength="1" oninput="moveToNext(this, 'num3')" />
+                    <input type="number" id="num3" min="0" max="9" maxlength="1" oninput="moveToNext(this, 'num4')" />
+                    <input type="number" id="num4" min="0" max="9" maxlength="1" />
+                </div>
+
+                <div class="action-buttons">
+                    <button id="spin-hoki-btn">SPIN HOKI</button>
+                    <button id="reset-btn">RESET</button>
+                    <div class="animasi-checkbox-group">
+                        <label for="animasi-check">ANIMASI</label>
+                        <input type="checkbox" id="animasi-check" checked>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-display" id="result-display">
+                <div class="result-box placeholder">_</div>
+                <div class="result-box placeholder">_</div>
+                <div class="result-box placeholder">_</div>
+                <div class="result-box placeholder">_</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="polaModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+
+            <div class="modal-header">
+                <h1>POLA GACOR HARI INI</h1>
+                <p>Jadilah yang paling beruntung dengan Pola Gacor Terbaik</p>
+            </div>
+
+            <div class="game-pilihan">
+                <h2>Game Hoki</h2>
+                <div class="game-list" id="game-list">
+                    </div>
+            </div>
+
+            <!-- Tombol Download Pola dan Deposit Sekarang -->
+            <div class="download-pola-container">
+                <button class="btn-download-pola" onclick="downloadAllPatterns()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    Download Pola
+                </button>
+                <a href="javascript:void(0);" onclick="generateDepositLink()" class="btn-deposit-sekarang">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-5h2v5zm4 0h-2V7h2v9z"/>
+                    </svg>
+                    Deposit Sekarang
+                </a>
+            </div>
+
+            <div class="pola-gacor-section">
+                <div class="pola-gacor-header">
+                    <div class="game-name-winrate">
+                        <h2></h2>
+                        <div id="game-name-display"></div>
+                    </div>
+                    <div class="win-rate">
+                        Win Rate <span id="win-rate-display"></span>
+                    </div>
+                </div>
+                
+                <div class="pola-detail-container">
+                    <div class="pola-detail" id="pola-detail">
+                        </div>
+                </div>
+            </div>
+            
+            <!-- Bagian Deposit Info yang baru -->
+            <div class="deposit-info" id="deposit-info">
+                <h3>DEPOSIT KODE UNIK</h3>
+                <div class="deposit-amount" id="deposit-amount-display"></div>
+                <p class="deposit-note">Disclaimer:
+Tips ini bertujuan untuk memberikan permainan yang lebih menyenangkan
+Kerugian atau keuntungan dari hasil spin bukan tanggung jawab dari pihak ASHBET</p>
+            </div>
+            
+            <div class="footer-info">
+                Peringatan: Pola Gacor hanya berlaku selama <span><span id="pola-validity">60</span> Menit</span> dari sekarang.
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ===============================================
+        // DATA GAME DAN POLA
+        // ===============================================
+
+        // Definisi lengkap semua game yang Anda berikan
+        const allGameData = [
+            // PRAGMATIC PLAY - 14 Game
+            { id: 'olympus_super_scatter', name: 'Gates of Olympus Super Scatter', provider: 'Pragmatic Play', winRateBase: 97.7, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20olympgold&gname=Gates%20of%20Olympus%20Super%20Scatter&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@729cd978-32ae-4316-ba6c-8f1fa8d6f0e6' },
+            { id: 'gates_olympus', name: 'Gates of Olympus', provider: 'Pragmatic Play', winRateBase: 97.2, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20olympgate&gname=Gates%20of%20Olympus&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@1d8109ac-1c1b-4d9f-b0c6-13af98589ce7' },
+            { id: 'olympus_1000', name: 'Gates of Olympus 1000', provider: 'Pragmatic Play', winRateBase: 97.4, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20olympx&gname=Gates%20of%20Olympus%201000&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@61772774-0d43-4321-834d-ad5c3d7412ad' },
+            { id: 'mahjong_wins_3_black', name: 'Mahjong Wins 3 - Black Scatter', provider: 'Pragmatic Play', winRateBase: 98.5, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vswaysmahwblck&gname=Mahjong%20Wins%203%20-%20Black%20Scatter&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@cac03c16-a641-4221-be93-ef06fbdaa83c' },
+            { id: 'starlight_princess_1000', name: 'Starlight Princess 1000', provider: 'Pragmatic Play', winRateBase: 96.8, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20starlightx&gname=Starlight%20Princess%201000&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@74bc0841-2390-4ea5-8364-6171ca846d88' },
+            { id: 'olympus_1000_dice', name: 'Gates of Olympus 1000 Dice', provider: 'Pragmatic Play', winRateBase: 97.1, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20dicegatex&gname=Gates%20of%20Olympus%201000%20Dice&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@54e691d3-ec6f-4cb2-8156-6b0eb7d4a507' },
+            { id: 'sweet_bonanza', name: 'Sweet Bonanza', provider: 'Pragmatic Play', winRateBase: 95.9, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20fruitsw&gname=Sweet%20Bonanza&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@868b5aba-8627-4d30-a3ff-fbc0b6243194' },
+            { id: 'sweet_bonanza_1000', name: 'Sweet Bonanza 1000', provider: 'Pragmatic Play', winRateBase: 96.2, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20fruitswx&gname=Sweet%20Bonanza%201000&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@99620505-b526-421e-a4b6-377a127102c6' },
+            { id: 'starlight_princess', name: 'Starlight Princess', provider: 'Pragmatic Play', winRateBase: 96.5, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20starlight&gname=Starlight%20Princess&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@53171c01-4e43-4a75-a810-1f562a91423d' },
+            { id: 'mahjong_wins_gong_xi', name: 'Mahjong Wins - Gong Xi Fa Cai', provider: 'Pragmatic Play', winRateBase: 97.8, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vswaysmahwgong&gname=Mahjong%20Wins%20-%20Gong%20Xi%20Fa%20Cai&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@5ec29988-a9f3-4e3f-b2db-f664104c441f' },
+            { id: 'sugar_rush_1000', name: 'Sugar Rush 1000', provider: 'Pragmatic Play', winRateBase: 99.0, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20sugarrushx&gname=Sugar%20Rush%201000&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@7c72566f-dd3c-47b5-bcb0-2cd9d32fee38' },
+            { id: 'gates_of_gatot_kaca_1000', name: 'Gates of Gatot Kaca 1000', provider: 'Pragmatic Play', winRateBase: 97.0, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20gatotx&gname=Gates%20of%20Gatot%20Kaca%201000&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@a47cd01c-3530-45f6-b57b-62cdeebbf2cf' },
+            { id: 'sweet_bonanza_xmas', name: 'Sweet Bonanza Xmas', provider: 'Pragmatic Play', winRateBase: 96.1, imageUrl: '', gameUrl: 'https://demogamesfree-asia.pragmaticplay.net/gs2c/html5Game.do?extGame=1&symbol=vs20sbxmas&gname=Sweet%20Bonanza%20Xmas&jurisdictionID=99&lobbyUrl=js://window.close()&mgckey=stylename@generic~SESSION@2328d82b-a961-4071-a07a-89f11e6b5ff6' },
+
+            // PG SOFT - 6 Game
+            { id: 'mahjong_ways_1', name: 'Mahjong Ways', provider: 'PG Soft', winRateBase: 97.1, imageUrl: '', gameUrl: 'https://example.com/games/mahjong_ways_1' },
+            { id: 'mahjong_ways_2', name: 'Mahjong Ways 2', provider: 'PG Soft', winRateBase: 97.5, imageUrl: '', gameUrl: 'https://example.com/games/mahjong_ways_2' },
+            { id: 'wild_bounty_showdown', name: 'Wild Bounty Showdown', provider: 'PG Soft', winRateBase: 96.7, imageUrl: '', gameUrl: 'https://example.com/games/wild_bounty_showdown' },
+            { id: 'wild_bandito', name: 'Wild Bandito', provider: 'PG Soft', winRateBase: 97.3, imageUrl: '', gameUrl: 'https://example.com/games/wild_bandito' },
+            { id: 'lucky_neko', name: 'Lucky Neko', provider: 'PG Soft', winRateBase: 98.0, imageUrl: '', gameUrl: 'https://example.com/games/lucky_neko' },
+            { id: 'treasures_of_aztec', name: 'Treasures of Aztec', provider: 'PG Soft', winRateBase: 96.6, imageUrl: '', gameUrl: 'https://example.com/games/treasures_of_aztec' },
+        ];
+        
+        // Pola Gacor PGSOFT yang Anda berikan
+        const polaPGSOFT = [
+            '10 MANUAL TURBO OFF|30 AUTO TURBO ON|80 AUTO TURBO ON|10 MANUAL TURBO OFF',
+            '50 AUTO TURBO ON|80 AUTO TURBO ON|30 AUTO TURBO OFF|10 MANUAL TURBO OFF',
+            '30 AUTO TURBO ON|25 MANUAL TURBO OFF|30 AUTO TURBO ON|10 MANUAL TURBO OFF',
+        ];
+
+        // Pola Gacor Pragmatic yang Anda berikan (dibersihkan dan dipisahkan per baris)
+        // Mengganti ❎ dengan ❌
+        const polaPragmatic = [
+            '10x turbo Spin ✅❌✅ DC ON|20x quick spin ❌✅✅ DC OFF|15x manual ❌❌✅ DC OFF|30x quick spin ❌✅❌ DC ON',
+            '5x manual ✅❌❌ DC ON|5x manual spin ❌❌✅ DC OFF|10x turbo spin ✅❌❌ DC ON|50x turbo spin ✅❌❌ DC OFF',
+            '30x quick spin ❌✅❌ DC ON|5x manual spin ❌❌✅ DC ON|30x turbo spin ✅❌✅ DC ON|70x turbo spin ✅❌❌ DC OFF',
+            '100x quick spin ❌✅❌ DC OFF|10x turbo Spin ✅❌✅ DC ON|20x quick spin ❌✅✅ DC OFF|15x manual ❌❌✅ DC OFF',
+            '30x quick spin ❌✅❌ DC ON|5x manual ✅❌❌ DC ON|10x manual spin :✅❌✅ DC OFF|30x turbo spin : ✅❌❌ DC ON',
+            '20x turbo spin : ✅❌❌ DC ON|50x quick spin : ❌✅❌ DC OFF|10x turbo Spin ✅❌✅ DC ON|20x quick spin ❌✅✅ DC OFF',
+        ];
+
+        let selectedGameData = []; // Akan diisi 3 game acak saat spin
+        let activeGameId = null; 
+        let currentDepositAmount = 0;
+
+        // ===============================================
+        // ELEMEN DOM
+        // ===============================================
+        const modal = document.getElementById('polaModal');
+        const gameListContainer = document.getElementById('game-list');
+        const gameNameDisplay = document.getElementById('game-name-display');
+        const winRateDisplay = document.getElementById('win-rate-display');
+        const polaDetailContainer = document.getElementById('pola-detail');
+        const inputFields = ['num1', 'num2', 'num3', 'num4'].map(id => document.getElementById(id));
+        const spinHokiBtn = document.getElementById('spin-hoki-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const resultDisplay = document.getElementById('result-display');
+        const animasiCheck = document.getElementById('animasi-check');
+        const depositAmountDisplay = document.getElementById('deposit-amount-display');
+
+        // ===============================================
+        // FUNGSI UTILITY
+        // ===============================================
+
+        // Fungsi utility untuk mengambil N elemen acak dari array
+        function getRandomSubset(arr, size) {
+            const shuffled = [...arr].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, size);
+        }
+
+        // Fungsi untuk mengacak dan memformat pola berdasarkan provider
+        function getRandomPola(provider) {
+            let pool;
+            if (provider.includes('Pragmatic')) {
+                pool = polaPragmatic;
+            } else if (provider.includes('PG Soft')) {
+                pool = polaPGSOFT;
+            } else {
+                return []; // Jika provider tidak dikenal
+            }
+
+            // Ambil 1 pola acak dari pool
+            const randomPolaString = pool[Math.floor(Math.random() * pool.length)];
+
+            // Pisahkan 4 langkah pola
+            const steps = randomPolaString.split('|').map(s => s.trim());
+            
+            // Format menjadi objek yang bisa di-render
+            const formattedPola = steps.map((step, index) => {
+                let label = '';
+                let value = step;
+
+                // Tentukan Label berdasarkan jenis spin (untuk Pragmatic)
+                if (provider.includes('Pragmatic')) {
+                    if (step.includes('turbo')) label = 'Turbo Spin';
+                    else if (step.includes('quick')) label = 'Quick Spin';
+                    else if (step.includes('manual')) label = 'Manual Spin';
+                    else label = 'Pola Langkah ' + (index + 1);
+                } else {
+                    // Untuk PGSoft, labelnya lebih sederhana
+                    if (step.includes('MANUAL')) label = 'Manual Spin';
+                    else if (step.includes('AUTO')) label = 'Auto Spin';
+                    else label = 'Pola Langkah ' + (index + 1);
+                }
+
+                return {
+                    label: label,
+                    value: value.toUpperCase().replace(label.toUpperCase(), '').trim() || 'Aktifkan',
+                };
+            });
+            
+            // Hapus duplikasi label yang mungkin terjadi setelah pemformatan (misal: "Manual Spin" pada label dan value)
+            return formattedPola.map(p => ({
+                label: p.label,
+                value: p.value.replace('SPIN', '').replace(':', '').trim() // Bersihkan kata 'SPIN' dan ':' dari value
+            }));
+        }
+        
+        // Fungsi untuk mengupdate Win Rate secara dinamis
+        function calculateRandomWinRate(baseRate) {
+             // Sedikit variasi acak antara -0.2% hingga +0.3%
+            const variance = (Math.random() * 0.5) - 0.2; 
+            const newRate = baseRate + variance;
+            return newRate.toFixed(1) + '%';
+        }
+
+        // Fungsi untuk menghitung nominal deposit unik
+        function calculateDepositAmount(digits) {
+            const playerInput = digits.join('');
+            
+            const minBase = 25; 
+            const maxBase = 100; 
+            const randomThousands = Math.floor(Math.random() * (maxBase - minBase + 1)) + minBase;
+            
+            const uniqueCode = parseInt(playerInput.slice(-2)); 
+            const uniqueAmount = randomThousands * 1000 + (uniqueCode * 10); 
+            
+            return uniqueAmount;
+        }
+
+        // ===============================================
+        // FUNGSI MODAL & TAMPILAN
+        // ===============================================
+
+        // Fungsi untuk membuka modal
+        function openModal(digits, initialGameId) {
+            // 1. Ambil 3 game acak setiap kali modal dibuka
+            selectedGameData = getRandomSubset(allGameData, 3);
+            activeGameId = initialGameId || selectedGameData[0].id; // Set game pertama sebagai default
+            
+            // 2. Hitung nominal deposit
+            currentDepositAmount = calculateDepositAmount(digits);
+            depositAmountDisplay.textContent = 'Rp' + currentDepositAmount.toLocaleString('id-ID');
+            
+            modal.classList.add('open');
+            updateModalContent(activeGameId, digits);
+            renderGameList(digits); 
+        }
+        window.closeModal = () => { 
+            modal.classList.remove('open');
+        };
+
+        // Fungsi untuk merender daftar 3 game
+        function renderGameList(digits) {
+            gameListContainer.innerHTML = '';
+            selectedGameData.forEach(game => {
+                const isActive = game.id === activeGameId ? 'active' : '';
+                const item = document.createElement('div');
+                item.className = `game-item ${isActive}`;
+                item.dataset.game = game.id;
+                // Mengirimkan digits ke selectGame
+                item.onclick = () => selectGame(game.id, digits);
+
+                // Layout baru tanpa gambar/thumbnail
+                item.innerHTML = `
+                    <div class="game-info">
+                        <p>${game.name}</p>
+                        <span>${game.provider}</span>
+                    </div>
+                `;
+                gameListContainer.appendChild(item);
+            });
+        }
+
+        // Memilih game dan mengupdate konten
+        function selectGame(gameId, digits) {
+            activeGameId = gameId;
+            renderGameList(digits); // Perlu render ulang untuk update status 'active'
+            updateModalContent(gameId, digits); 
+        }
+
+        // Mengupdate bagian Pola Gacor
+        function updateModalContent(gameId, digits) {
+            const game = allGameData.find(g => g.id === gameId); 
+            if (!game) return;
+
+            // 1. Generate Pola Acak berdasarkan Provider
+            const randomPola = getRandomPola(game.provider);
+            
+            // 2. Hitung Win Rate Acak
+            const randomWinRate = calculateRandomWinRate(game.winRateBase);
+
+            // Update Header
+            gameNameDisplay.textContent = game.name.toUpperCase();
+            winRateDisplay.textContent = randomWinRate;
+
+            // Update Pola Detail
+            polaDetailContainer.innerHTML = '';
+            randomPola.forEach(p => {
+                const item = document.createElement('div');
+                item.className = 'pola-item';
+                item.innerHTML = `
+                    <div class="pola-item-label">${p.label}</div>
+                    <div class="pola-item-value">${p.value}</div>
+                `;
+                polaDetailContainer.appendChild(item);
+            });
+        }
+        
+        // ===============================================
+        // FUNGSI LUCKY NUMBER SPIN
+        // ===============================================
+        
+        // Pindah fokus input otomatis
+        function moveToNext(current, nextId) {
+            if (current.value.length >= current.maxLength) {
+                const next = document.getElementById(nextId);
+                if (next) {
+                    next.focus();
+                }
+            }
+        }
+        window.moveToNext = moveToNext; 
+
+        // Reset Input dan Tampilan
+        function resetForm() {
+            inputFields.forEach(input => input.value = '');
+            inputFields[0].focus();
+            resultDisplay.innerHTML = `
+                <div class="result-box placeholder">_</div>
+                <div class="result-box placeholder">_</div>
+                <div class="result-box placeholder">_</div>
+                <div class="result-box placeholder">_</div>
+            `;
+        }
+        resetBtn.addEventListener('click', resetForm);
+
+        // Logika Spin Utama
+        function spinLuckyNumber() {
+            const inputNumbers = inputFields.map(input => input.value).filter(val => val.length === 1);
+            
+            if (inputNumbers.length !== 4) {
+                alert('Mohon masukkan 4 digit angka keberuntungan Anda.');
+                return;
+            }
+
+            spinHokiBtn.disabled = true;
+            spinHokiBtn.textContent = 'SPINNING...';
+
+            const runAnimation = animasiCheck.checked;
+            
+            // Menentukan game acak yang akan menjadi default di pop-up
+            const defaultGame = getRandomSubset(allGameData, 1)[0]; 
+
+            if (runAnimation) {
+                // Tampilkan kotak hasil kosong yang akan di-spin
+                resultDisplay.innerHTML = '';
+                const boxes = inputNumbers.map(() => {
+                    const box = document.createElement('div');
+                    box.className = 'result-box spinning';
+                    box.textContent = '?';
+                    resultDisplay.appendChild(box);
+                    return box;
+                });
+
+                // Simulasi animasi per kotak
+                let finishedCount = 0;
+                const spinDuration = 500; // Durasi per digit
+
+                boxes.forEach((box, index) => {
+                    const finalDigit = inputNumbers[index]; 
+                    
+                    setTimeout(() => {
+                        box.classList.remove('spinning');
+                        box.textContent = finalDigit; // Angka yang muncul adalah angka input
+                        
+                        box.style.boxShadow = '0 0 20px var(--gold)';
+                        setTimeout(() => box.style.boxShadow = '0 0 10px rgba(255, 215, 0, 0.3)', 200);
+
+                        finishedCount++;
+                        if (finishedCount === boxes.length) {
+                            // Semua spin selesai, tampilkan pop-up
+                            setTimeout(() => {
+                                // Mengirim angka input ke modal untuk membuat pola acak
+                                openModal(inputNumbers, defaultGame.id); 
+                                spinHokiBtn.disabled = false;
+                                spinHokiBtn.textContent = 'SPIN HOKI';
+                            }, 500); 
+                        }
+                    }, spinDuration * (index + 1)); 
+                });
+
+            } else {
+                // Mode tanpa animasi
+                resultDisplay.innerHTML = inputNumbers.map(digit => 
+                    `<div class="result-box">${digit}</div>`
+                ).join('');
+
+                // Langsung buka modal
+                setTimeout(() => {
+                    openModal(inputNumbers, defaultGame.id);
+                    spinHokiBtn.disabled = false;
+                    spinHokiBtn.textContent = 'SPIN HOKI';
+                }, 500);
+            }
+        }
+        
+        spinHokiBtn.addEventListener('click', spinLuckyNumber);
+
+        // Fungsi DEPOSIT KODE UNIK
+        window.generateDepositLink = () => {
+            const inputNumbers = inputFields.map(input => input.value);
+            const playerInput = inputNumbers.join('');
+            
+            const formattedAmount = 'Rp' + currentDepositAmount.toLocaleString('id-ID');
+            
+            alert(`
+                🎉 KODE DEPOSIT UNIK! 🎉
+
+                Pola Gacor telah diaktifkan untuk game:
+                ⭐ ${gameNameDisplay.textContent} ⭐
+                
+                Nominal Deposit Hoki Anda (Kode Unik):
+                ${formattedAmount}
+
+                Silakan deposit tepat sesuai nominal di atas untuk mengaktifkan Pola Gacor.
+            `);
+        };
+
+        // ===============================================
+        // FUNGSI BARU: DOWNLOAD POLA
+        // ===============================================
+        
+        // Fungsi untuk mengunduh semua pola dari setiap game
+        function downloadAllPatterns() {
+            // Mengumpulkan semua pola dari game yang tersedia
+            let allPatterns = '';
+            const timestamp = new Date().toLocaleString('id-ID');
+            
+            // Header file
+            allPatterns += `POLA GACOR - ${timestamp}\n`;
+            allPatterns += '='.repeat(50) + '\n\n';
+            
+            // Mengumpulkan pola untuk setiap game yang dipilih
+            selectedGameData.forEach(game => {
+                allPatterns += `GAME: ${game.name}\n`;
+                allPatterns += `PROVIDER: ${game.provider}\n`;
+                allPatterns += `WIN RATE: ${calculateRandomWinRate(game.winRateBase)}\n`;
+                
+                // Generate pola untuk game ini
+                const pola = getRandomPola(game.provider);
+                pola.forEach((p, index) => {
+                    allPatterns += `Langkah ${index+1}: ${p.label} - ${p.value}\n`;
+                });
+                
+                allPatterns += '\n' + '-'.repeat(40) + '\n\n';
+            });
+            
+            // Footer file
+            allPatterns += `\nCatatan: Pola Gacor ini berlaku selama 60 menit dari ${timestamp}`;
+            
+            // Membuat file untuk diunduh
+            const blob = new Blob([allPatterns], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pola-gacor-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Notifikasi sukses
+            alert('Pola Gacor berhasil diunduh!');
+        }
+
+        // ===============================================
+        // FUNGSI BARU: LINK LANGSUNG KE GAME
+        // ===============================================
+        
+        // Fungsi untuk membuka game secara langsung
+        function openGameDirectly(gameId) {
+            const game = allGameData.find(g => g.id === gameId);
+            if (game && game.gameUrl) {
+                // Buka game di tab baru
+                window.open(game.gameUrl, '_blank');
+            } else {
+                alert('Maaf, link game tidak tersedia saat ini.');
+            }
+        }
+
+        // Modifikasi fungsi selectGame untuk menambahkan aksi klik langsung
+        function selectGame(gameId, digits) {
+            // Jika game yang sama diklik dua kali, buka game langsung
+            if (activeGameId === gameId) {
+                openGameDirectly(gameId);
+                return;
+            }
+            
+            activeGameId = gameId;
+            renderGameList(digits);
+            updateModalContent(gameId, digits);
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', () => {
+            resetForm(); 
+        });
+    </script>
+</body>
+</html>
